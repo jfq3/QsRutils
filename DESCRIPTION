@@ -12,7 +12,7 @@ Description: A collection of utility functions for community ecology analyses,
     sequencing, plotting QIIME 2/DADA2 generated transition stats and
     miscellaneous helpers for ordination plots and taxonomic name formatting.
 Depends:
-    R (>= 4.6.0)
+    R (>= 4.5.0)
 Imports:
     agricolae,
     ape,
