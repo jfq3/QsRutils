@@ -5,6 +5,17 @@ on:
     branches: [main, master]
   pull_request:
   workflow_dispatch:
+    inputs:
+      target:
+        description: Matrix entry to run
+        required: true
+        type: choice
+        options:
+          - all
+          - macos-latest
+          - macos-devel
+          - macos-oldrel-1
+        default: all
 
 name: R-CMD-check.yaml
 
@@ -32,7 +43,7 @@ jobs:
       
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - uses: r-lib/actions/setup-pandoc@v2
 
