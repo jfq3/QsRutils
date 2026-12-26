@@ -1,4 +1,16 @@
+## Resubmission
+
+This is a resubmission of QsRutils 0.3.0. In this version I have:
+* Updated Depends in DESCRIPTION to R (>= 4.6.0) to resolve the Package required but not available: 'dada2' ERROR seen on r-oldrel-macos-arm64 in version 0.2.1. Requiring the current R 4.6 release series aligns the package with Bioconductor 3.24, where dada2 binaries are actively built and available for macOS (arm64 and x86_64).
+
+R CMD check results
+
+0 errors | 0 warnings | 0 notes
+
 ## Test environments
+
+* win-builder (devel and release)
+* mac-builder (release)
 * local Windows 11, R 4.6.1
 * Via GitHub Actions:
   - macos-latest,   r: 'release'
@@ -6,9 +18,6 @@
   - ubuntu-latest,  r: 'devel'
   - ubuntu-latest,  r: 'release'
   - ubuntu-latest,  r: 'oldrel-1'
-          
-## R CMD check results
-There were 0 ERRORS, 0 WARNINGS, and 0 NOTES.
 
 ## Submission summary
 This is a update release that adds the following functions:
