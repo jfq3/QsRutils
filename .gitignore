@@ -2,8 +2,10 @@
 .Rhistory
 .RData
 .Ruserdata
-QsRutils.Rproj
+*QsRutils.Rproj
 .Rbuildignore
+*.Rcheck/
+*.tar.gz
 messages re pupsh to dev branch 3-6-2025.txt
 /doc/
 /Meta/
