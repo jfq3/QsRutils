@@ -25,6 +25,14 @@
 #' By default the sum_method is mean. For a similar function in QIIME2, the
 #' default sum_method is median.
 #'
+#' **Reproducibility.** Results are reproducible with \code{set.seed()}. When
+#' \code{ncores > 1}, each worker uses its own random-number stream derived from
+#' a seed drawn from the current R session, so the same seed with the same
+#' \code{ncores} gives identical results. Changing \code{ncores} changes how
+#' iterations are allocated to streams and therefore the results, and results
+#' with \code{ncores > 1} will not match those with \code{ncores = 1} for the
+#' same seed. These differences are due to random sampling only.
+#'
 #' @return Returns a data frame with Shannon, Observed, Pielou, Simpson and
 #'   Inverse Simpson as the column names for each sample as the row names in an OTU table.
 #' @export
@@ -100,13 +108,26 @@ avg_alpha <- function(otu, sampling_depth, iterations = 100, sum_method = c("med
   } else {
     # Parallel path — workers need vegan, the otu matrix, sampling_depth, and
     # compute_once exported explicitly (PSOCK workers don't inherit the closure).
+    # Seed drawn from the master RNG so set.seed() makes results reproducible
+    seed <- sample.int(.Machine$integer.max, 1L)
     if (.Platform$OS.type == "windows") {
       cl <- parallel::makePSOCKcluster(ncores)
       on.exit(parallel::stopCluster(cl), add = TRUE)
       parallel::clusterExport(cl, c("otu", "sampling_depth", "a", "compute_once"),
                               envir = environment())
+      parallel::clusterSetRNGStream(cl, iseed = seed)
       reps <- parallel::parLapply(cl, seq_len(iterations), compute_once)
     } else {
+      # mclapply only gives reproducible streams with L'Ecuyer-CMRG; restore
+      # the caller's RNG kind and state afterwards.
+      old_kind <- RNGkind()[1]
+      old_seed <- get0(".Random.seed", envir = globalenv(), inherits = FALSE)
+      on.exit({
+        RNGkind(old_kind)
+        if (!is.null(old_seed)) assign(".Random.seed", old_seed, envir = globalenv())
+      }, add = TRUE)
+      RNGkind("L'Ecuyer-CMRG")
+      set.seed(seed)
       reps <- parallel::mclapply(seq_len(iterations), compute_once, mc.cores = ncores)
     }
 

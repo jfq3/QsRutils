@@ -49,6 +49,14 @@
 #' a larger amount of work. For small problems (e.g., <50 samples and
 #' \code{iterations} <= 100 with the default \code{vegan::vegdist}), the per-iteration
 #' cost is low enough that \code{ncores = 1L} is likely faster.
+#'
+#' **Reproducibility.** Results are reproducible with \code{set.seed()}. When
+#' \code{ncores > 1}, each worker uses its own random-number stream derived from
+#' a seed drawn from the current R session, so the same seed with the same
+#' \code{ncores} gives identical results. Changing \code{ncores} changes how
+#' iterations are allocated to streams and therefore the results, and results
+#' with \code{ncores > 1} will not match those with \code{ncores = 1} for the
+#' same seed. These differences are due to random sampling only.
 #' @export
 #' @author Geoffrey Hannigan, with some minor tweaks by Gavin L. Simpson and parallelization by John Quensen.
 #' @note The function builds on the function \code{\link[vegan]{rrarefy}} and an additional distance matrix function (e.g. \code{\link[vegan]{vegdist}}) to add more meaningful representations of distances among randomly subsampled datasets by presenting the average of multiple random iterations. This functionality has been utilized in the Mothur standalone microbial ecology toolkit, see https://mothur.org/wiki/Dist.shared.
@@ -103,6 +111,8 @@ avg_dist <- function (x, sample, distfun = vegan::vegdist, meanfun = mean, trans
                                             "distfun", "dmethod"),
                             envir = environment())
     parallel::clusterEvalQ(cl, library(vegan))
+    # Seed derived from the master RNG so set.seed() makes results reproducible
+    parallel::clusterSetRNGStream(cl, iseed = sample.int(.Machine$integer.max, 1L))
     distlist <- parallel::parLapply(cl, seq_len(iterations), iter_fun)
   } else {
     distlist <- lapply(seq_len(iterations), iter_fun)

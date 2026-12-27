@@ -18,5 +18,10 @@ Useful links:
 \author{
 \strong{Maintainer}: John Quensen \email{quensenj@msu.edu} (\href{https://orcid.org/0000-0002-7669-1595}{ORCID}) [copyright holder]
 
+Authors:
+\itemize{
+  \item John Quensen \email{quensenj@msu.edu} (\href{https://orcid.org/0000-0002-7669-1595}{ORCID}) [copyright holder]
+}
+
 }
 \keyword{internal}

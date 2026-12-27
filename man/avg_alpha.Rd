@@ -49,6 +49,14 @@ than or equal to the sampling depth.
 
 By default the sum_method is mean. For a similar function in QIIME2, the
 default sum_method is median.
+
+\strong{Reproducibility.} Results are reproducible with \code{set.seed()}. When
+\code{ncores > 1}, each worker uses its own random-number stream derived from
+a seed drawn from the current R session, so the same seed with the same
+\code{ncores} gives identical results. Changing \code{ncores} changes how
+iterations are allocated to streams and therefore the results, and results
+with \code{ncores > 1} will not match those with \code{ncores = 1} for the
+same seed. These differences are due to random sampling only.
 }
 \examples{
 {
