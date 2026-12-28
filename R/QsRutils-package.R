@@ -1,4 +1,4 @@
 #' @keywords internal
-#' @useDynLib QsRutils, .registration = TRUE, .forceSymbols = TRUE
+#' @useDynLib QsRutils, .registration = TRUE
 #' @importFrom Rcpp sourceCpp
 "_PACKAGE"
