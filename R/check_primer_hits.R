@@ -20,6 +20,7 @@
 #' @importFrom Biostrings reverse
 #' @importFrom Biostrings reverseComplement
 #' @importFrom Biostrings vcountPattern
+#' @importFrom dada2 filterAndTrim
 #' @importFrom ShortRead readFastq
 #' @importFrom ShortRead sread
 #' @examples

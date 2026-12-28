@@ -48,67 +48,86 @@ export(vegan_stand)
 export(veganotu)
 export(vegansam)
 importClassesFrom(phyloseq,otu_table)
-importFrom(Biostrings,DNAString)
-importFrom(Biostrings,complement)
-importFrom(Biostrings,reverse)
-importFrom(Biostrings,reverseComplement)
-importFrom(Biostrings,vcountPattern)
+importFrom(Biostrings,
+  DNAString,
+  complement,
+  reverse,
+  reverseComplement,
+  vcountPattern
+)
 importFrom(Rcpp,sourceCpp)
 importFrom(SRS,SRS)
-importFrom(ShortRead,readFastq)
-importFrom(ShortRead,sread)
+importFrom(ShortRead,
+  readFastq,
+  sread
+)
 importFrom(agricolae,HSD.test)
 importFrom(ape,Ntip)
+importFrom(dada2,filterAndTrim)
 importFrom(data.table,data.table)
-importFrom(dplyr,arrange)
-importFrom(dplyr,inner_join)
-importFrom(dplyr,mutate)
-importFrom(dplyr,rename)
-importFrom(dplyr,rowwise)
-importFrom(dplyr,select)
-importFrom(ggplot2,aes)
-importFrom(ggplot2,element_blank)
-importFrom(ggplot2,element_line)
-importFrom(ggplot2,element_rect)
-importFrom(ggplot2,element_text)
-importFrom(ggplot2,facet_wrap)
-importFrom(ggplot2,geom_line)
-importFrom(ggplot2,geom_point)
-importFrom(ggplot2,ggplot)
-importFrom(ggplot2,scale_x_continuous)
-importFrom(ggplot2,scale_y_log10)
-importFrom(ggplot2,theme)
-importFrom(ggplot2,theme_bw)
+importFrom(dplyr,
+  arrange,
+  inner_join,
+  mutate,
+  rename,
+  rowwise,
+  select
+)
+importFrom(ggplot2,
+  aes,
+  element_blank,
+  element_line,
+  element_rect,
+  element_text,
+  facet_wrap,
+  geom_line,
+  geom_point,
+  ggplot,
+  scale_x_continuous,
+  scale_y_log10,
+  theme,
+  theme_bw
+)
 importFrom(insect,hash)
 importFrom(magrittr,"%>%")
 importFrom(multcompView,multcompLetters)
-importFrom(phyloseq,nsamples)
-importFrom(phyloseq,otu_table)
-importFrom(phyloseq,phy_tree)
-importFrom(phyloseq,prune_taxa)
-importFrom(phyloseq,sample_data)
-importFrom(phyloseq,sample_names)
-importFrom(phyloseq,sample_sums)
-importFrom(phyloseq,sample_variables)
-importFrom(phyloseq,tax_glom)
-importFrom(phyloseq,tax_table)
-importFrom(phyloseq,taxa_are_rows)
-importFrom(phyloseq,taxa_names)
-importFrom(phyloseq,taxa_sums)
-importFrom(phyloseq,transform_sample_counts)
+importFrom(phyloseq,
+  nsamples,
+  otu_table,
+  phy_tree,
+  prune_taxa,
+  sample_data,
+  sample_names,
+  sample_sums,
+  sample_variables,
+  tax_glom,
+  tax_table,
+  taxa_are_rows,
+  taxa_names,
+  taxa_sums,
+  transform_sample_counts
+)
 importFrom(readr,read_tsv)
-importFrom(scales,label_scientific)
-importFrom(scales,trans_breaks)
-importFrom(stats,as.dist)
-importFrom(stats,fligner.test)
-importFrom(stats,na.exclude)
-importFrom(stats,oneway.test)
-importFrom(stats,pairwise.t.test)
-importFrom(stats,sd)
-importFrom(stringr,str_split_1)
-importFrom(stringr,str_trim)
-importFrom(tibble,rownames_to_column)
-importFrom(tibble,tibble)
+importFrom(scales,
+  label_scientific,
+  trans_breaks
+)
+importFrom(stats,
+  as.dist,
+  fligner.test,
+  na.exclude,
+  oneway.test,
+  pairwise.t.test,
+  sd
+)
+importFrom(stringr,
+  str_split_1,
+  str_trim
+)
+importFrom(tibble,
+  rownames_to_column,
+  tibble
+)
 importFrom(utils,unzip)
 importFrom(vegan,decostand)
 useDynLib(QsRutils, .registration = TRUE)
