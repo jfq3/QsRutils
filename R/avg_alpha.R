@@ -33,7 +33,7 @@
 #' {
 #' data(BCI, package = "vegan")
 #' otu <- BCI[rowSums(BCI) > 400, ]
-#' avg_alpha(otu, sampling_depth = 400, iterations = 100)
+#' avg_alpha(otu, sampling_depth = 400, iterations = 20)
 #' }
 avg_alpha <- function(otu, sampling_depth, iterations = 100, sum_method = c("median", "mean"), ncores = 1) {
   sum_method <- match.arg(sum_method)

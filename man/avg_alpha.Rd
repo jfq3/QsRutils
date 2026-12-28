@@ -54,6 +54,6 @@ default sum_method is median.
 {
 data(BCI, package = "vegan")
 otu <- BCI[rowSums(BCI) > 400, ]
-avg_alpha(otu, sampling_depth = 400, iterations = 100)
+avg_alpha(otu, sampling_depth = 400, iterations = 20)
 }
 }
