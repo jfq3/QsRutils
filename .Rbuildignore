@@ -1,0 +1,14 @@
+^.*\.Rproj$
+^\.Rproj\.user$
+^doc$
+^Meta$
+^\.positai$
+^\.claude$
+^\.RData$
+^\.Rhistory$
+^nul$
+^cran-comments\.md$
+^CRAN-SUBMISSION$
+^\.github$
+^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$
+
