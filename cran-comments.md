@@ -1,3 +1,6 @@
+## This file requires editing to match the actual submission.
+## Also bump to version 0.3.1 to handle problems with previous submission.
+
 ## Test environments
 * local Windows 11, R 4.6.1
 * Via GitHub Actions:
@@ -34,6 +37,15 @@ One NOTE was the result of the Additional-repositories line in the DESCRIPTION. 
 
 The second NOTE was because the avg_dist() example took more than 5 seconds elapsed time. 
 I changed the example parameters so that the example completes in < 5 seconds.
+
+When the Bioconductor packages that QsRutils imports are loaded, R may report
+"multiple methods tables found" for the S4 generics `transform` and `detail`
+(and, with `phyloseq`, `scale`). These come from the Bioconductor packages
+themselves, which define generics of the same name in `BiocGenerics`, `S4Vectors`,
+`IRanges` and `Biostrings`. They are not caused by code in QsRutils, which
+does not import these packages wholesale and does not call `transform()` or
+`detail()`. I reproduced them in a clean R session that only loaded `Biostrings`,
+`ShortRead`, `dada2` and `phyloseq`.
 
 ## Downstream dependencies
 
