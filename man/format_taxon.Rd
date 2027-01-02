@@ -4,10 +4,16 @@
 \alias{format_taxon}
 \title{Format a taxon}
 \usage{
-format_taxon(x)
+format_taxon(x, rank = NULL)
 }
 \arguments{
 \item{x}{A string representing a phylum, class, etc.}
+
+\item{rank}{Optional. The taxonomic rank of the strings in \code{x}, for
+example "Genus" or "g". Only the first letter is used, and case is ignored.
+It can be a single value or a vector the same length as \code{x}. If the
+rank letter prefixing a string matches this rank, the letter is omitted
+from the result. The default, \code{NULL}, keeps all rank letters.}
 }
 \value{
 The string with asterisks properly inserted.
@@ -17,9 +23,17 @@ Formats a taxon so that it will be properly italicized in a ggpplot
 }
 \details{
 If a taxon begins with an upper case letter followed by lower case letters and does not contain an underscore, it is wrapped in asterisks. If it begins with an upper case letter followed by lower case letters and contains an underscore, the portion before the underscore is wrapped in asterisks, the underscore removed and any letters following the underscore left alone. If a taxon contains all upper case letters or digits it is not a proper taxon and is left alone.
+
+If a string begins with a single lower case letter indicating the rank (for example p, c, o, f, g or s) followed by one or more underscores, as in "f__Pseudomonaceae_B", the rank letter is kept and separated from the rest by a space. The remainder is then formatted by the rules above, so "f__Pseudomonaceae_B" becomes "f \emph{Pseudomonaceae} B".
+
+If \code{rank} is supplied and the rank letter prefix matches the first letter of \code{rank}, the prefix is dropped. For example, \code{format_taxon("g__Pseudomonas", rank = "Genus")} returns "\emph{Pseudomonas}". A prefix that does not match \code{rank} is kept, so a mislabeled entry remains visible.
 }
 \examples{
 format_taxon("UAB")
 format_taxon("Pseudomonas_B")
 format_taxon("Pseudomonas")
+format_taxon("f__Pseudomonaceae_B")
+format_taxon("f__Pseudomonaceae")
+format_taxon("g__Pseudomonas", rank = "Genus")
+format_taxon("f__Pseudomonaceae_B", rank = "Family")
 }
